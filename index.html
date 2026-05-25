@@ -1,1 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SMK Budi Bakti Ciwidey</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f5f6fa;
+      color:#111;
+      overflow-x:hidden;
+    }
+
+    img{
+      width:100%;
+      display:block;
+      object-fit:cover;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      font-family:'Poppins',sans-serif;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    header{
+      width:100%;
+      background:#fff;
+      position:sticky;
+      top:0;
+      z-index:999;
+      box-shadow:0 2px 10px rgba(0,0,0,.05);
+    }
+
+    nav{
+      max-width:1300px;
+      margin:auto;
+      padding:18px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo img{
+      width:48px;
+      height:48px;
+    }
+
+    .logo h1{
+      font-size:20px;
+      line-height:1.2;
+      color:#0b2b74;
+      font-weight:800;
+    }
+
+    .menu{
+      display:flex;
+      gap:35px;
+      align-items:center;
+    }
+
+    .menu a{
+      color:#1a1a1a;
+      font-size:15px;
+      font-weight:500;
+    }
+
+    .btn-nav{
+      background:#f4bf19;
+      color:#0b2b74;
+      padding:13px 28px;
+      border-radius:40px;
+      font-weight:700;
+      transition:.3s;
+    }
+
+    .btn-nav:hover{
+      transform:translateY(-3px);
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,32,96,.85),rgba(0,32,96,.85)),
+      url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-container{
+      max-width:1300px;
+      margin:auto;
+      padding:70px 40px;
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      align-items:center;
+      gap:50px;
+    }
+
+    .hero-text span{
+      background:#f4bf19;
+      color:#0b2b74;
+      padding:10px 20px;
+      border-radius:12px;
+      font-weight:700;
+      display:inline-block;
+      margin-bottom:20px;
+    }
+
+    .hero-text h2{
+      font-size:75px;
+      line-height:1;
+      color:#fff;
+      font-weight:800;
+    }
+
+    .hero-text h2 strong{
+      color:#f4bf19;
+    }
+
+    .hero-text p{
+      color:#fff;
+      margin:25px 0;
+      font-size:20px;
+      max-width:650px;
+    }
+
+    .hero-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-bottom:35px;
+    }
+
+    .hero-list li{
+      color:#fff;
+      font-size:15px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn-yellow{
+      background:#f4bf19;
+      color:#0b2b74;
+      padding:16px 35px;
+      border-radius:40px;
+      font-weight:700;
+      font-size:16px;
+    }
+
+    .btn-outline{
+      border:2px solid #fff;
+      color:#fff;
+      padding:16px 35px;
+      border-radius:40px;
+      font-weight:700;
+      background:transparent;
+    }
+
+    .hero-image{
+      position:relative;
+    }
+
+    .hero-image img{
+      border-radius:30px;
+      height:650px;
+    }
+
+    .floating-box{
+      position:absolute;
+      right:-20px;
+      top:30px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .floating-card{
+      background:#0b2b74;
+      color:#fff;
+      padding:20px;
+      border-radius:18px;
+      width:230px;
+      box-shadow:0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .floating-card.yellow{
+      background:#f4bf19;
+      color:#0b2b74;
+      font-weight:700;
+    }
+
+    /* ================= KEUNGGULAN ================= */
+
+    .why{
+      max-width:1300px;
+      margin:auto;
+      padding:90px 40px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .title h3{
+      font-size:42px;
+      color:#0b2b74;
+      font-weight:800;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+    }
+
+    article{
+      background:#fff;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      box-shadow:0 5px 20px rgba(0,0,0,.05);
+    }
+
+    article h4{
+      margin:20px 0 12px;
+      color:#0b2b74;
+      font-size:20px;
+    }
+
+    article p{
+      color:#f1ecec;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    /* ================= JURUSAN ================= */
+
+    .jurusan{
+      max-width:1300px;
+      margin:auto;
+      padding:0 40px 90px;
+    }
+
+    .jurusan-list{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .jurusan-card{
+      background:#fff;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,.05);
+    }
+
+    .jurusan-card img{
+      height:250px;
+    }
+
+    .jurusan-content{
+      padding:25px;
+    }
+
+    .jurusan-content h4{
+      color:#0b2b74;
+      font-size:24px;
+      margin-bottom:18px;
+    }
+
+    .jurusan-content ul{
+      margin-bottom:25px;
+    }
+
+    .jurusan-content li{
+      margin-bottom:10px;
+      color:#555;
+    }
+
+    .btn-small{
+      background:#0b2b74;
+      color:#fff;
+      padding:12px 25px;
+      border-radius:30px;
+      display:inline-block;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    /* ================= PENDAFTARAN ================= */
+
+    .register{
+      background:#08215d;
+      padding:70px 40px;
+    }
+
+    .register-wrap{
+      max-width:1300px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .register-text h3{
+      color:#fff;
+      font-size:48px;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+
+    .register-text p{
+      color:#ddd;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    form{
+      background:#fff;
+      padding:40px;
+      border-radius:25px;
+    }
+
+    form h4{
+      font-size:28px;
+      margin-bottom:25px;
+      color:#0b2b74;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:600;
+      color:#0b2b74;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea{
+      width:100%;
+      padding:15px;
+      border:1px solid #ccc;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+    }
+
+    textarea{
+      resize:none;
+      height:120px;
+    }
+
+    .submit-btn{
+      width:100%;
+      background:#f4bf19;
+      color:#0b2b74;
+      padding:16px;
+      border-radius:15px;
+      font-size:17px;
+      font-weight:700;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#06153f;
+      color:#1121d7;
+      padding:60px 40px 30px;
+    }
+
+    .footer-wrap{
+      max-width:1300px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:40px;
+    }
+
+    footer h5{
+      margin-bottom:20px;
+      font-size:20px;
+    }
+
+    footer p,
+    footer li{
+      color:#3b1dc2;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .copyright{
+      text-align:center;
+      margin-top:50px;
+      border-top:1px solid rgba(255,255,255,.1);
+      padding-top:25px;
+      color:#e6f0e8;
+      font-size:14px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+
+      .hero-container,
+      .register-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .cards{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .jurusan-list{
+        grid-template-columns:1fr;
+      }
+
+      .footer-wrap{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .hero-text h2{
+        font-size:58px;
+      }
+
+      .floating-box{
+        position:static;
+        margin-top:20px;
+        flex-direction:row;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        padding:15px 20px;
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+      .hero{
+        min-height:auto;
+      }
+
+      .hero-container{
+        padding:60px 20px;
+      }
+
+      .hero-text h2{
+        font-size:42px;
+      }
+
+      .hero-text p{
+        font-size:16px;
+      }
+
+      .hero-list{
+        grid-template-columns:1fr;
+      }
+
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      .why,
+      .jurusan{
+        padding-left:20px;
+        padding-right:20px;
+      }
+
+      .register{
+        padding:60px 20px;
+      }
+
+      form{
+        padding:25px;
+      }
+
+      .footer-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .title h3{
+        font-size:30px;
+      }
+
+      .register-text h3{
+        font-size:34px;
+      }
+    }
+
+              .register{
+  background:#203fbd;
+  padding:70px 40px;
+}
+
+.register-text h3{
+  color:#0b2b74;
+  font-size:48px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.register-text p{
+  color:#0b2b74;
+  line-height:1.8;
+}
+
+form{
+  background:#ffffff;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+          
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header>
+    <nav>
+
+      <figure class="logo">
+        <img src="logosmk..JPEG">
+        <h1>SMK BUDI BAKTI<br>CIWIDEY</h1>
+      </figure>
+
+      <ul class="menu">
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Jurusan</a></li>
+        <li><a href="#">PPDB</a></li>
+        <li><a href="#">Fasilitas</a></li>
+        <li><a href="#">Galeri</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+
+      <a href="#pendaftaran" class="btn-nav">
+        DAFTAR SEKARANG
+      </a>
+
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+
+  <main>
+
+    <section class="hero">
+
+      <section class="hero-container">
+
+        <article class="hero-text">
+
+          <span>PPDB 2027</span>
+
+          <h2>
+            SMK BUDI BAKTI
+            <br>
+            <strong> SMK BUDI BAKTI CIWIDEY</strong>
+          </h2>
+
+          <p>
+            Siapkan Masa Depanmu Bersama Kami
+          </p>
+
+          <ul class="hero-list">
+            <li>✔ Pendidikan Berkualitas</li>
+            <li>✔ Kompetensi Siap Kerja</li>
+            <li>✔ Berkarakter & Berprestasi</li>
+            <li>✔ Lingkungan Nyaman</li>
+          </ul>
+
+          <section class="hero-buttons">
+
+            <a href="#pendaftaran" class="btn-yellow">
+              DAFTAR SEKARANG
+            </a>
+
+            <a href="#jurusan" class="btn-outline">
+              LIHAT JURUSAN
+            </a>
+
+          </section>
+
+        </article>
+
+        <aside class="hero-image">
+
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+          <section class="floating-box">
+
+            <article class="floating-card">
+              <p>GELOMBANG 1</p>
+              <p>Januari - Maret 2027</p>
+            </article>
+
+            <article class="floating-card">
+              <p>GELOMBANG 2</p>
+              <p>April - Juni 2027</p>
+            </article>
+
+            <article class="floating-card yellow">
+              <h4>KUOTA TERBATAS</h4>
+              <p>Daftar Sekarang!</p>
+            </article>
+
+          </section>
+
+        </aside>
+
+      </section>
+
+    </section>
+
+    <!-- ================= KEUNGGULAN ================= -->
+
+    <section class="why">
+
+      <section class="title">
+        <h3>KENAPA MEMILIH SMK BUDI BAKTI CIWIDEY?</h3>
+      </section>
+
+      <section class="cards">
+
+        <article>
+          <h4>Sekolah Berbasis Teknologi</h4>
+          <p>
+            Pembelajaran modern yang mengikuti perkembangan zaman dan industri.
+          </p>
+        </article>
+
+        <article>
+          <h4>Guru Profesional</h4>
+          <p>
+            Tenaga pendidik kompeten dan berpengalaman di bidangnya.
+          </p>
+        </article>
+
+        <article>
+          <h4>Lingkungan Nyaman</h4>
+          <p>
+            Fasilitas lengkap, lingkungan bersih dan kondusif untuk belajar.
+          </p>
+        </article>
+
+        <article>
+          <h4>PKL & Kerja Industri</h4>
+          <p>
+            Kesempatan praktik langsung dan peluang kerja setelah lulus.
+          </p>
+        </article>
+
+      </section>
+
+    </section>
+
+    <!-- ================= JURUSAN ================= -->
+
+    <section class="jurusan" id="jurusan">
+
+      <section class="title">
+        <h3>JURUSAN UNGGULAN</h3>
+      </section>
+
+      <section class="jurusan-list">
+
+        <article class="jurusan-card">
+
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop">
+
+          <section class="jurusan-content">
+
+            <h4>Rekayasa Perangkat Lunak</h4>
+
+            <ul>
+              <li>✔ Pemrograman Web & Mobile</li>
+              <li>✔ Pengembangan Aplikasi</li>
+              <li>✔ Database & Jaringan</li>
+            </ul>
+
+            <a href="#" class="btn-small">Selengkapnya</a>
+
+          </section>
+
+        </article>
+
+        <article class="jurusan-card">
+
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop">
+
+          <section class="jurusan-content">
+
+            <h4>Desain Komunikasi Visual</h4>
+
+            <ul>
+              <li>✔ Desain Grafis</li>
+              <li>✔ Video Editing</li>
+              <li>✔ Branding & Advertising</li>
+            </ul>
+
+            <a href="#" class="btn-small">Selengkapnya</a>
+
+          </section>
+
+        </article>
+
+        <article class="jurusan-card">
+
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop">
+
+          <section class="jurusan-content">
+
+            <h4>Pemasaran</h4>
+
+            <ul>
+              <li>✔ Digital Marketing</li>
+              <li>✔ Bisnis Online</li>
+              <li>✔ Public Speaking</li>
+            </ul>
+
+            <a href="#" class="btn-small">Selengkapnya</a>
+
+          </section>
+
+        </article>
+
+      </section>
+
+    </section>
+
+    <!-- ================= FORM ================= -->
+
+    <section class="register" id="pendaftaran">
+
+      <section class="register-wrap">
+
+        <article class="register-text">
+
+          <h3>Formulir Pendaftaran</h3>
+
+          <p>
+            Isi data diri dengan lengkap untuk melakukan pendaftaran PPDB SMK Budi Bakti Ciwidey tahun 2027.
+          </p>
+
+  
+
+
+        </article>
+
+        <form id="formPendaftaran">
+
+          <h4>Daftar Sekarang</h4>
+
+          <section class="input-group">
+            <label>Nama Lengkap</label>
+            <input type="text" required>
+          </section>
+
+          <section class="input-group">
+            <label>Asal Sekolah</label>
+            <input type="text" required>
+          </section>
+
+          <section class="input-group">
+            <label>Jurusan</label>
+            <select required>
+              <option>-- Pilih Jurusan --</option>
+              <option>RPL</option>
+              <option>DKV</option>
+              <option>Pemasaran</option>
+            </select>
+          </section>
+
+          <section class="input-group">
+            <label>No WhatsApp</label>
+            <input type="tel" required>
+          </section>
+
+          <section class="input-group">
+            <label>Alamat</label>
+            <textarea required></textarea>
+          </section>
+
+          <button type="submit" class="submit-btn">
+            KIRIM PENDAFTARAN
+          </button>
+
+        </form>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <section class="footer-wrap">
+
+      <article>
+        <h5>SMK BUDI BAKTI</h5>
+        <p>
+          Memberikan generasi muda yang kompeten, berkarakter dan siap kerja.
+        </p>
+      </article>
+
+      <article>
+        <h5>Alamat</h5>
+        <p>
+          Jl. Raya Ciwidey No.82
+          <br>
+          ciwidey, Bandung, Jawa Barat, 40973
+        </p>
+      </article>
+
+      <article>
+        <h5>Hubungi Kami</h5>
+        <ul>
+          0225928262</li>
+          <li>info@smkbudibakti.sch.id</li>
+        </ul>
+      </article>
+
+      <article>
+        <h5>Ikuti Kami</h5>
+        <p>Instagram • youtube • TikTok • Facebook </p>
+      </article>
+
+    </section>
+
+    <section class="copyright">
+      © 2027 SMK Budi Bakti Ciwidey
+    </section>
+
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    const form = document.getElementById("formPendaftaran");
+
+    form.addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      alert("Pendaftaran berhasil dikirim!");
+
+      form.reset();
+
+    });
+
+  </script>
+
+</body>
+</html>
